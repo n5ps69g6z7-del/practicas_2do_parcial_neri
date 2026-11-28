@@ -1,0 +1,148 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace tiendita
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            int opcion = 0;
+
+            do
+            {
+                Console.WriteLine("\nREPORTES DE LA TIENDITA");
+                Console.WriteLine("1. Tabla de precios por cantidad");
+                Console.WriteLine("2. Ventas de la semana");
+                Console.WriteLine("3. Total de piezas en promocion");
+                Console.WriteLine("4. Salir");
+                Console.Write("Elige una opcion: ");
+
+                opcion = int.Parse(Console.ReadLine());
+
+                switch (opcion)
+                {
+                    case 1:
+                        double precioUnitario = 0.0;
+                        Console.WriteLine("\nOpcion 1: Tabla de precios por cantidad");
+                        Console.Write("Lee el precio unitario de un producto: ");
+                        precioUnitario = double.Parse(Console.ReadLine());
+
+                        for (int i = 1; i <= 10; i++)
+                        {
+                            double totalFila = i * precioUnitario;
+
+                            if (i >= 6)
+                            {
+                                double descuento = totalFila * 0.10;
+                                totalFila = totalFila - descuento;
+                                Console.WriteLine(i + " pieza(s) = $" + totalFila + " (con descuento)");
+                            }
+                            else
+                            {
+                                Console.WriteLine(i + " pieza(s) = $" + totalFila);
+                            }
+                        }
+                        break;
+
+                    case 2:
+                        double ventaDia = 0.0;
+                        double totalSemana = 0.0;
+                        double ventaMasAlta = 0.0;
+                        int diaMasAlto = 0;
+                        int diasMayoresMil = 0;
+
+                        Console.WriteLine("\nOpcion 2: Ventas de la semana");
+
+                        for (int dia = 1; dia <= 7; dia++)
+                        {
+                            Console.Write("Venta del dia " + dia + ": ");
+                            ventaDia = double.Parse(Console.ReadLine());
+
+                            totalSemana = totalSemana + ventaDia;
+
+                            if (dia == 1 || ventaDia > ventaMasAlta)
+                            {
+                                ventaMasAlta = ventaDia;
+                                diaMasAlto = dia;
+                            }
+
+                            if (ventaDia > 1000)
+                            {
+                                diasMayoresMil++;
+                            }
+                        }
+
+                        double promedioDiario = totalSemana / 7;
+
+                        Console.WriteLine("\nTotal: $" + totalSemana);
+                        Console.WriteLine("Promedio: $" + promedioDiario);
+                        Console.WriteLine("Venta mas alta: $" + ventaMasAlta + " el dia " + diaMasAlto);
+                        Console.WriteLine("Dias con venta mayor a $1000: " + diasMayoresMil);
+                        break;
+
+                    case 3:
+                        int n = 0;
+                        Console.WriteLine("\nOpcion 3: Total de piezas en promocion");
+                        Console.Write("Cuantos dias dura la promocion: ");
+                        n = int.Parse(Console.ReadLine());
+
+                        bool diasValidos = (n >= 1 && n <= 20);
+
+                        if (!diasValidos)
+                        {
+                            Console.WriteLine("Cantidad invalida");
+                        }
+                        else
+                        {
+                            int totalPiezas = 0;
+                            long productoDias = 1;
+                            int diasPares = 0;
+                            int diasImpares = 0;
+                            char tipoDia = ' ';
+
+                            for (int dia = 1; dia <= n; dia++)
+                            {
+                                int piezasHoy = dia;
+                                totalPiezas = totalPiezas + piezasHoy;
+                                productoDias = productoDias * dia;
+
+                                if (dia % 2 == 0)
+                                {
+                                    tipoDia = 'P';
+                                    diasPares++;
+                                }
+                                else
+                                {
+                                    tipoDia = 'I';
+                                    diasImpares++;
+                                }
+
+                                Console.WriteLine("Dia " + dia + ": se regalaron " + piezasHoy + " pieza(s) [" + tipoDia + "]");
+                            }
+
+                            Console.WriteLine("\nTotal de piezas regaladas: " + totalPiezas);
+                            Console.WriteLine("Producto de los dias: " + productoDias);
+                            Console.WriteLine("Dias pares: " + diasPares);
+                            Console.WriteLine("Dias impares: " + diasImpares);
+                        }
+                        break;
+
+                    case 4:
+                        Console.WriteLine("\nGracias por usar los reportes de la tiendita");
+                        break;
+
+                    default:
+                        Console.WriteLine("\nOpcion no valida.");
+                        break;
+                }
+
+            } while (opcion != 4);
+        }
+    }
+}
+        
+    
